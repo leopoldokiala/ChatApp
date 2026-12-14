@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-import './screens/loading_screen.dart';
+import './screens/auth_screen.dart';
 
 void main() {
   runApp(
     MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: LoadingScreen(),
+      home: AuthScreen(),
       theme: ThemeData(
         appBarTheme: AppBarThemeData(
           centerTitle: true,
