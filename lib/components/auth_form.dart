@@ -11,11 +11,13 @@ class AuthForm extends StatefulWidget {
 }
 
 class _AuthFormState extends State<AuthForm> {
-  final _formKey = GlobalKey<FormFieldState>();
+  final _formKey = GlobalKey<FormState>();
   final _formData = AuthFormData();
 
   void _submit() {
-    _formKey.currentState?.validate();
+    final isValid = _formKey.currentState?.validate() ?? false;
+
+    if (!isValid) return;
   }
 
   @override
@@ -28,7 +30,7 @@ class _AuthFormState extends State<AuthForm> {
           key: _formKey,
           child: Column(
             children: [
-              if (_formData.isSigup)
+              if (_formData.isSignup)
                 TextFormField(
                   key: ValueKey('name'),
                   initialValue: _formData.name,
@@ -42,11 +44,21 @@ class _AuthFormState extends State<AuthForm> {
                       borderSide: BorderSide(color: AppColors.purple),
                     ),
                   ),
+                  validator: (newName) {
+                    final name = newName ?? '';
+                    if (name.isEmpty) {
+                      return 'O nome não pode ser vazio!';
+                    }
+                    if (name.trim().length < 5) {
+                      return 'Nome não pode ter menos de 5 dígitos';
+                    }
+                    return null;
+                  },
                 ),
               TextFormField(
                 key: ValueKey('email'),
                 initialValue: _formData.email,
-                onChanged: (email) => _formData.name = email,
+                onChanged: (email) => _formData.email = email,
                 decoration: InputDecoration(
                   label: Text('Email'),
 
@@ -57,6 +69,16 @@ class _AuthFormState extends State<AuthForm> {
                     borderSide: BorderSide(color: AppColors.purple),
                   ),
                 ),
+                validator: (newemail) {
+                  final email = newemail ?? '';
+                  if (email.isEmpty) {
+                    return 'O Email não foi informado';
+                  }
+                  if (!email.contains('@')) {
+                    return 'Email precisa de @';
+                  }
+                  return null;
+                },
               ),
               TextFormField(
                 key: ValueKey('password'),
@@ -71,6 +93,16 @@ class _AuthFormState extends State<AuthForm> {
                     borderSide: BorderSide(color: AppColors.purple),
                   ),
                 ),
+                validator: (newPassword) {
+                  final password = newPassword ?? '';
+                  if (password.isEmpty) {
+                    return 'Informe uma senha';
+                  }
+                  if (password.length <= 5) {
+                    return 'Senha deve ter mais de 5 dígitos';
+                  }
+                  return null;
+                },
               ),
               SizedBox(height: 12),
               ElevatedButton(

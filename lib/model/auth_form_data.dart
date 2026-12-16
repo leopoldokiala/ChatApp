@@ -13,7 +13,7 @@ class AuthFormData {
     return _mode == AuthMode.login;
   }
 
-  bool get isSigup {
+  bool get isSignup {
     return _mode == AuthMode.signup;
   }
 
