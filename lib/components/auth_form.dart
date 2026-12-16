@@ -4,7 +4,8 @@ import '../model/auth_form_data.dart';
 import '../theme/app_colors.dart';
 
 class AuthForm extends StatefulWidget {
-  const AuthForm({super.key});
+  final void Function(AuthFormData) onSubmit;
+  const AuthForm({super.key, required this.onSubmit});
 
   @override
   State<AuthForm> createState() => _AuthFormState();
@@ -18,6 +19,8 @@ class _AuthFormState extends State<AuthForm> {
     final isValid = _formKey.currentState?.validate() ?? false;
 
     if (!isValid) return;
+
+    widget.onSubmit(_formData);
   }
 
   @override
