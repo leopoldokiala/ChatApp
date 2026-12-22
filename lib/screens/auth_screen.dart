@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../model/auth_form_data.dart';
+import '../core/model/auth_form_data.dart';
 
 import '../components/auth_form.dart';
 import '../theme/app_colors.dart';
@@ -14,11 +14,11 @@ class AuthScreen extends StatefulWidget {
 
 class _AuthScreenState extends State<AuthScreen> {
   bool isLoading = false;
-  void _handleSubmit(AuthFormData formData) {
-    setState(() => isLoading = true);
-    debugPrint('AuthScreen...');
-    debugPrint(formData.name);
-    debugPrint(formData.email);
+
+  Future<void> _handleSubmit(AuthFormData formData) async {
+    try {
+      setState(() => isLoading = true);
+    } catch (e) {}
 
     //setState(() => isLoading= false);
   }
