@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
-import '../model/auth_form_data.dart';
+import '../core/model/auth_form_data.dart';
 import '../theme/app_colors.dart';
 import '../components/user_image_picker.dart';
 
