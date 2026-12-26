@@ -4,9 +4,11 @@ import 'package:chat_app/core/services/auth/auth_service.dart';
 import '../../model/chat_user.dart';
 
 class AuthMockService implements AuthService{
+static Map<String, ChatUser> _users = {};
+static ChatUser? _currentUser;
 
   ChatUser? get currentUser{
-    return null;
+    return _currentUser;
   }
 
   Stream<ChatUser?> get userChanges{}
